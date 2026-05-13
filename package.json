@@ -1,0 +1,109 @@
+{
+  "name": "play-with-electron-studio",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A packaged Electron app for drafting, recording, and running Playwright tests with your own LLM API keys.",
+  "author": "",
+  "type": "module",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:main\" \"npm:dev:electron\"",
+    "dev:renderer": "vite",
+    "dev:main": "tsc -p tsconfig.electron.json --watch",
+    "dev:electron": "wait-on http://localhost:5173 file:dist-electron/electron/main.js && VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "build": "tsc -b && tsc -p tsconfig.electron.json && vite build",
+    "install:browsers": "node scripts/install-playwright-browsers.cjs",
+    "package": "npm run build && npm run install:browsers && electron-builder --dir",
+    "dist": "npm run build && npm run install:browsers && electron-builder",
+    "dist:win": "npm run build && npm run install:browsers && electron-builder --win",
+    "dist:mac": "npm run build && npm run install:browsers && electron-builder --mac",
+    "dist:linux": "npm run build && npm run install:browsers && electron-builder --linux",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "start": "npm run build && electron ."
+  },
+  "build": {
+    "appId": "com.playwithelectron.studio",
+    "productName": "Play with Electron",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "electron/assets/**",
+      "electron/preload.cjs",
+      "runtime/**",
+      "playwright.config.ts",
+      "package.json",
+      "node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "playwright-browsers",
+        "to": "playwright-browsers",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development"
+    }
+  },
+  "dependencies": {
+    "@playwright/test": "^1.59.1",
+    "pdfkit": "^0.18.0",
+    "playwright": "^1.59.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^24.12.2",
+    "@types/pdfkit": "^0.17.5",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.0",
+    "vite": "^8.0.4",
+    "wait-on": "^9.0.4"
+  }
+}

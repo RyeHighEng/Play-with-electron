@@ -1,0 +1,279 @@
+@font-face {
+  font-family: 'Lexend';
+  src: url('./assets/lexend.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: 'Inter', 'SF Pro Display', 'Segoe UI Variable', 'Avenir Next', sans-serif;
+  --font-display: 'Lexend', 'Inter', sans-serif;
+  --font-mono: 'SF Mono', 'IBM Plex Mono', 'JetBrains Mono', monospace;
+
+  --app-bg: #f8fafc;
+  --panel-bg: rgba(255, 255, 255, 0.84);
+  --sidebar-top: rgba(248, 250, 252, 0.92);
+  --sidebar-bottom: rgba(241, 245, 249, 0.88);
+  --history-item-bg: rgba(255, 255, 255, 0.78);
+  --history-item-active: rgba(255, 255, 255, 0.98);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --border-soft: rgba(148, 163, 184, 0.12);
+  --accent: #38bdf8;
+  --accent-strong: #6366f1;
+  --accent-soft: rgba(56, 189, 248, 0.24);
+  --chip-bg: rgba(15, 23, 42, 0.06);
+  --chip-selected-bg: #0f172a;
+  --chip-selected-text: #f8fafc;
+  --table-bg: rgba(248, 250, 252, 0.92);
+  --table-header-bg: rgba(241, 245, 249, 0.98);
+  --message-bg: rgba(255, 255, 255, 0.9);
+  --message-user-bg: linear-gradient(135deg, rgba(240, 249, 255, 0.98), rgba(224, 242, 254, 0.98));
+  --message-system-bg: rgba(241, 245, 249, 0.96);
+  --success-bg: rgba(31, 168, 103, 0.14);
+  --success-text: #10724a;
+  --success-border: rgba(31, 168, 103, 0.3);
+  --warning-bg: rgba(255, 191, 71, 0.18);
+  --warning-text: #8f5a00;
+  --warning-border: rgba(255, 191, 71, 0.38);
+  --mode-bg: rgba(56, 189, 248, 0.16);
+  --mode-text: #0369a1;
+  --mode-execution-bg: rgba(99, 102, 241, 0.14);
+  --mode-execution-text: #4338ca;
+  --danger-bg: rgba(198, 57, 57, 0.1);
+  --danger-text: #8c1f1f;
+  --danger-border: rgba(198, 57, 57, 0.25);
+  --button-bg: rgba(255, 255, 255, 0.88);
+  --button-border: rgba(148, 163, 184, 0.24);
+  --code-bg: rgba(10, 16, 31, 0.96);
+  --code-text: #dbeafe;
+  --hero-glow-cyan: rgba(56, 189, 248, 0.18);
+  --hero-glow-indigo: rgba(99, 102, 241, 0.14);
+  --elevation-soft: 0 20px 48px rgba(15, 23, 42, 0.09);
+  --elevation-inset: 0 2px 10px rgba(5, 15, 35, 0.12);
+}
+
+:root[data-theme='dark'] {
+  --app-bg: #020617;
+  --panel-bg: rgba(10, 16, 31, 0.84);
+  --sidebar-top: rgba(15, 23, 42, 0.94);
+  --sidebar-bottom: rgba(2, 6, 23, 0.98);
+  --history-item-bg: rgba(15, 23, 42, 0.78);
+  --history-item-active: rgba(30, 41, 59, 0.96);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --border-strong: rgba(148, 163, 184, 0.18);
+  --border-soft: rgba(148, 163, 184, 0.1);
+  --accent: #38bdf8;
+  --accent-strong: #818cf8;
+  --accent-soft: rgba(56, 189, 248, 0.24);
+  --chip-bg: rgba(255, 255, 255, 0.05);
+  --chip-selected-bg: rgba(56, 189, 248, 0.16);
+  --chip-selected-text: #e0f2fe;
+  --table-bg: rgba(15, 23, 42, 0.94);
+  --table-header-bg: rgba(30, 41, 59, 0.98);
+  --message-bg: rgba(15, 23, 42, 0.94);
+  --message-user-bg: linear-gradient(135deg, rgba(8, 47, 73, 0.98), rgba(30, 41, 59, 0.96));
+  --message-system-bg: rgba(30, 41, 59, 0.92);
+  --success-bg: rgba(46, 204, 135, 0.16);
+  --success-text: #80efbb;
+  --success-border: rgba(46, 204, 135, 0.36);
+  --warning-bg: rgba(255, 180, 60, 0.18);
+  --warning-text: #ffd27d;
+  --warning-border: rgba(255, 180, 60, 0.4);
+  --mode-bg: rgba(56, 189, 248, 0.18);
+  --mode-text: #7dd3fc;
+  --mode-execution-bg: rgba(99, 102, 241, 0.2);
+  --mode-execution-text: #c7d2fe;
+  --danger-bg: rgba(255, 107, 107, 0.16);
+  --danger-text: #ffd0d0;
+  --danger-border: rgba(255, 107, 107, 0.32);
+  --button-bg: rgba(30, 41, 59, 0.9);
+  --button-border: rgba(148, 163, 184, 0.14);
+  --code-bg: rgba(2, 6, 23, 0.98);
+  --code-text: #cbd5e1;
+  --hero-glow-cyan: rgba(56, 189, 248, 0.16);
+  --hero-glow-indigo: rgba(99, 102, 241, 0.14);
+  --elevation-soft: 0 24px 52px rgba(0, 0, 0, 0.34);
+  --elevation-inset: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-style='keynote'] {
+  --app-bg: #f4f8ff;
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --sidebar-top: rgba(239, 246, 255, 0.96);
+  --sidebar-bottom: rgba(219, 234, 254, 0.92);
+  --history-item-bg: rgba(255, 255, 255, 0.82);
+  --history-item-active: rgba(239, 246, 255, 0.98);
+  --text-primary: #172554;
+  --text-secondary: #1e3a8a;
+  --text-tertiary: #3b82f6;
+  --border-strong: rgba(96, 165, 250, 0.26);
+  --border-soft: rgba(96, 165, 250, 0.14);
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.22);
+  --chip-bg: rgba(37, 99, 235, 0.08);
+  --chip-selected-bg: #2563eb;
+  --chip-selected-text: #eff6ff;
+  --table-bg: rgba(248, 250, 255, 0.94);
+  --table-header-bg: rgba(219, 234, 254, 0.98);
+  --message-system-bg: rgba(219, 234, 254, 0.58);
+  --mode-bg: rgba(37, 99, 235, 0.14);
+  --mode-text: #1d4ed8;
+  --mode-execution-bg: rgba(30, 64, 175, 0.14);
+  --mode-execution-text: #1e40af;
+  --button-bg: rgba(255, 255, 255, 0.94);
+  --button-border: rgba(96, 165, 250, 0.24);
+  --hero-glow-cyan: rgba(59, 130, 246, 0.22);
+  --hero-glow-indigo: rgba(37, 99, 235, 0.16);
+  --elevation-soft: 0 20px 48px rgba(37, 99, 235, 0.12);
+  --elevation-inset: 0 2px 10px rgba(37, 99, 235, 0.16);
+}
+
+:root[data-style='keynote'][data-theme='dark'] {
+  --app-bg: #06111f;
+  --panel-bg: rgba(9, 18, 39, 0.88);
+  --sidebar-top: rgba(12, 24, 52, 0.96);
+  --sidebar-bottom: rgba(7, 13, 28, 0.99);
+  --history-item-bg: rgba(17, 33, 65, 0.82);
+  --history-item-active: rgba(23, 47, 95, 0.92);
+  --text-primary: #eff6ff;
+  --text-secondary: #bfdbfe;
+  --text-tertiary: #60a5fa;
+  --border-strong: rgba(96, 165, 250, 0.2);
+  --border-soft: rgba(96, 165, 250, 0.1);
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.26);
+  --chip-bg: rgba(59, 130, 246, 0.1);
+  --chip-selected-bg: rgba(37, 99, 235, 0.34);
+  --chip-selected-text: #dbeafe;
+  --table-bg: rgba(10, 22, 46, 0.96);
+  --table-header-bg: rgba(20, 37, 73, 0.98);
+  --message-bg: rgba(10, 22, 46, 0.96);
+  --message-user-bg: linear-gradient(135deg, rgba(29, 78, 216, 0.3), rgba(15, 23, 42, 0.96));
+  --message-system-bg: rgba(20, 37, 73, 0.82);
+  --mode-bg: rgba(59, 130, 246, 0.18);
+  --mode-text: #93c5fd;
+  --mode-execution-bg: rgba(37, 99, 235, 0.24);
+  --mode-execution-text: #dbeafe;
+  --button-bg: rgba(19, 38, 73, 0.92);
+  --button-border: rgba(96, 165, 250, 0.14);
+  --hero-glow-cyan: rgba(59, 130, 246, 0.18);
+  --hero-glow-indigo: rgba(29, 78, 216, 0.16);
+  --elevation-soft: 0 24px 52px rgba(0, 0, 0, 0.4);
+  --elevation-inset: 0 2px 10px rgba(37, 99, 235, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at top left, var(--hero-glow-cyan), transparent 24%),
+    radial-gradient(circle at 85% 12%, var(--hero-glow-indigo), transparent 20%),
+    radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.08), transparent 24%),
+    var(--app-bg);
+  color: var(--text-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--button-border);
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  background: var(--button-bg);
+  transition:
+    transform 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease,
+    opacity 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--elevation-soft);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--button-border));
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-primary);
+  padding: 13px 14px;
+  outline: none;
+}
+
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] textarea {
+  background: rgba(10, 18, 32, 0.92);
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+textarea {
+  min-height: 128px;
+  resize: vertical;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+p {
+  margin: 0;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
